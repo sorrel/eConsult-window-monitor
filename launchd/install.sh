@@ -3,6 +3,7 @@
 # Substitutes the real repo path and uv path into the committed template so no
 # machine path is ever stored in git.
 set -euo pipefail
+echo; trap echo EXIT  # a blank line before and after everything printed
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LABEL="com.econsult.window-monitor"

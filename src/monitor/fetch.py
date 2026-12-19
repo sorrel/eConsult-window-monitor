@@ -78,4 +78,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from .spacing import spaced_output
+
+    with spaced_output():
+        raise SystemExit(main())

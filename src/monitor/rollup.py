@@ -198,5 +198,8 @@ def rollup(
 
 
 if __name__ == "__main__":
-    n = rollup()
-    print(f"summarised {n} completed day(s) into {config.SUMMARY_PATH}")
+    from .spacing import spaced_output
+
+    with spaced_output():
+        n = rollup()
+        print(f"summarised {n} completed day(s) into {config.SUMMARY_PATH}")

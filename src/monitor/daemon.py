@@ -225,4 +225,7 @@ def run() -> None:
 
 
 if __name__ == "__main__":
-    run()
+    from .spacing import spaced_output
+
+    with spaced_output():
+        run()

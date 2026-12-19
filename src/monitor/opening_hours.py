@@ -43,4 +43,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from .spacing import spaced_output
+
+    with spaced_output():
+        main()
