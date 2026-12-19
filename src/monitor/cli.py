@@ -18,6 +18,7 @@ from . import analyse
 from . import config
 from . import opening_hours
 from . import store
+from .spacing import spaced_output
 
 
 # Window state -> display colour, shared by the status and poll commands.
@@ -26,6 +27,11 @@ _STATE_COLOUR = {"open": "green", "closed": "red", "unknown": "yellow"}
 
 class ColouredGroup(click.Group):
     """Click group with a coloured command listing (as in the sibling CLIs)."""
+
+    def main(self, *args, **kwargs):
+        """Run the command with a blank line before and after its output (see spacing.py)."""
+        with spaced_output():
+            return super().main(*args, **kwargs)
 
     def format_commands(self, ctx, formatter):
         commands = []
