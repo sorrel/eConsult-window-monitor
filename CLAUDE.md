@@ -47,7 +47,8 @@ Shares the design ethos of the sibling projects under `scripts/`:
 ## Commands
 
 ```bash
-uv run pytest                    # tests
+uv run pytest                    # tests: the full suite, before a PR
+uv run pytest -m "not slow"      # quick core while developing (slow tests are @pytest.mark.slow)
 uv run python -m monitor.poll    # one poll
 uv run python -m monitor.daemon  # continuous monitor
 uv run python -m monitor.analyse # findings

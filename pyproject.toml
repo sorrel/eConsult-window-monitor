@@ -20,6 +20,7 @@ capture = ["playwright>=1.40"]
 # `src` holds the shippable package (monitor); "." keeps the repo-local,
 # un-packaged flow_capture tool importable in tests.
 [tool.pytest.ini_options]
+markers = ['slow: takes a second or more; the quick core run (pytest -m "not slow") leaves it out']
 pythonpath = ["src", "."]
 testpaths = ["tests"]
 
